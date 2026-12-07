@@ -1,0 +1,270 @@
+:root {
+  font-family: Inter, "Segoe UI", sans-serif;
+  color: #f5f3fa;
+  background: #100d18;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  background:
+    radial-gradient(ellipse at 50% -20%, #38204f 0, transparent 55%),
+    #100d18;
+}
+
+#root {
+  width: 100%;
+  max-width: none;
+  min-height: 100vh;
+  margin: 0;
+  border: 0;
+  text-align: left;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 72px;
+  padding: 0 clamp(20px, 6vw, 88px);
+  border-bottom: 1px solid rgb(255 255 255 / 8%);
+  background: rgb(16 13 24 / 88%);
+  backdrop-filter: blur(16px);
+}
+
+.nav-brand a {
+  color: #fff;
+  font-size: 1.35rem;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  text-decoration: none;
+}
+
+.nav-links {
+  display: flex;
+  gap: 28px;
+}
+
+.nav-links a {
+  color: #b7adbf;
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 160ms ease;
+}
+
+.nav-links a:hover,
+.nav-links a:focus-visible {
+  color: #c58aff;
+}
+
+.main-content {
+  width: min(1200px, 100%);
+  margin: 0 auto;
+  padding: 52px clamp(20px, 6vw, 72px) 80px;
+}
+
+.home form {
+  display: flex;
+  gap: 12px;
+  width: min(640px, 100%);
+  margin: 0 auto 40px;
+}
+
+.search-text {
+  min-width: 0;
+  flex: 1;
+  padding: 14px 18px;
+  border: 1px solid #393143;
+  border-radius: 12px;
+  outline: none;
+  background: #1b1723;
+  color: #fff;
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.search-text::placeholder {
+  color: #8d8398;
+}
+
+.search-text:focus {
+  border-color: #a855f7;
+  box-shadow: 0 0 0 3px rgb(168 85 247 / 18%);
+}
+
+.search-button {
+  padding: 0 22px;
+  border: 0;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #a855f7, #7c3aed);
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+  transition: filter 160ms ease, transform 160ms ease;
+}
+
+.search-button:hover {
+  filter: brightness(1.12);
+  transform: translateY(-1px);
+}
+
+.movie-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 28px 22px;
+}
+
+.movie-card {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid rgb(255 255 255 / 7%);
+  border-radius: 16px;
+  background: #1b1723;
+  box-shadow: 0 12px 30px rgb(0 0 0 / 18%);
+  transition: transform 180ms ease, border-color 180ms ease;
+}
+
+.movie-card:hover {
+  transform: translateY(-5px);
+  border-color: rgb(192 132 252 / 45%);
+}
+
+.movie-poster {
+  position: relative;
+  aspect-ratio: 2 / 3;
+  overflow: hidden;
+  background: linear-gradient(145deg, #39264e, #21172d 55%, #15121c);
+}
+
+.movie-poster img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.movie-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: flex-end;
+  padding: 12px;
+  background: linear-gradient(180deg, rgb(0 0 0 / 34%), transparent 35%);
+  opacity: 0;
+  transition: opacity 180ms ease;
+}
+
+.movie-card:hover .movie-overlay,
+.movie-card:focus-within .movie-overlay {
+  opacity: 1;
+}
+
+.favorite-btn {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  color: white;
+  font-size: 1.5rem;
+  padding: 0.5rem;
+  background-color: rgba(0, 0, 0, 0.5);
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s;
+}
+
+.favorite-btn:hover {
+  background-color: rgba(0, 0, 0, 0.8);
+}
+
+.favorite-btn.active {
+  color: #ff4757;
+}
+
+.movie-info {
+  padding: 16px;
+}
+
+.movie-info h3 {
+  margin: 0 0 6px;
+  color: #fff;
+  font-size: 1rem;
+}
+
+.movie-info p {
+  margin: 5px 0 0;
+  color: #a79caf;
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
+.favorite-empty {
+  padding: 72px 20px;
+  text-align: center;
+}
+
+.favorite-empty h2 {
+  margin: 0 0 10px;
+  color: #fff;
+  font-size: clamp(1.5rem, 4vw, 2rem);
+}
+
+.favorite-empty p {
+  color: #a79caf;
+}
+
+@media (max-width: 520px) {
+  .navbar {
+    min-height: 64px;
+    padding-inline: 18px;
+  }
+
+  .nav-links {
+    gap: 16px;
+  }
+
+  .main-content {
+    padding-top: 32px;
+  }
+
+  .home form {
+    gap: 8px;
+  }
+
+  .search-button {
+    padding-inline: 16px;
+  }
+
+  .movie-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px 12px;
+  }
+
+  .movie-info {
+    padding: 12px;
+  }
+
+  .movie-overlay {
+    opacity: 1;
+  }
+}
