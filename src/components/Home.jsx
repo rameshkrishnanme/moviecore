@@ -1,12 +1,16 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, Suspense, lazy, useTransition, useDeferredValue } from "react";
 import MovieCard from "./MovieCard"
 import { getPopularMovies, searchMovies } from "../services/api";
+
 
 function Home() {
     const [movies, setMovies] = useState([]);
     const [searchQuery, setSearchQuery] = useState("");
     const [error, setError] = useState(null);
     const [loading, setLoading] = useState(true);
+    const LazyMovies = lazy(() => import("./Movies"));
+    const [isPending, startTransition] = useTransition();
+    const deferredQuery = useDeferredValue(searchQuery);
 
     useEffect(() => {
         const loadMovies = async () => {
@@ -32,13 +36,10 @@ function Home() {
             { id: 4, title: "Iron man", releasedate: "2025", summary: "Superhero movie" }
         ];
     */
-    const onMovieSearch = async(e) => {
-        e.preventDefault();
-        if (searchQuery.trim() == "") return;
-        if(loading) return;
-        setLoading(true)
+
+    const apiSearch = async () => {
         try {
-            const searchResults = await searchMovies(searchQuery);
+            const searchResults = await searchMovies(deferredQuery);
             setMovies(searchResults);
             setError(null);
         } catch (error) {
@@ -46,12 +47,32 @@ function Home() {
         } finally {
             setLoading(false)
         }
-        setSearchQuery("");
+        //setSearchQuery("");
     }
+
+    useEffect(() => {
+        startTransition(() => {
+            if (deferredQuery.trim() == "") return;
+            apiSearch();
+        })
+    }, [deferredQuery])
+
+    const onMovieSearch = async (e) => {
+        e.preventDefault();
+        if (searchQuery.trim() == "") return;
+        if (loading) return;
+        setLoading(true)
+        apiSearch(searchQuery)
+    }
+
+    function Spinner() {
+        return <div class="loader"></div>;
+    }
+
     return (
         <div className="home">
             <form onSubmit={onMovieSearch} name="search-form">
-                <input type="Text" placeholder="Search for movies..." className="search-text"
+                <input type="search" placeholder="Search for movies..." className="search-text"
                     value={searchQuery} onChange={(e) => setSearchQuery(e.target.value)} />
                 <button type="submit" className="search-button">Search</button>
             </form>
@@ -59,13 +80,13 @@ function Home() {
             {error && <div className="error">{error}</div>}
             <div className="movie-grid">
                 {
-                    movies.length > 0 && (movies.map((movie, item) => (
-                        (<MovieCard movie={movie} key={movie.id} />)
-                    )))
+                    movies.length > 0 && (
+                        <Suspense fallback={<Spinner />}>
+                            <LazyMovies movies={movies} />
+                        </Suspense>
+                    )
                 }
             </div>
-
-
         </div>
     )
 }
