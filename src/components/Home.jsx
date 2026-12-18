@@ -1,7 +1,7 @@
 import { useState, useEffect, Suspense, lazy, useTransition, useDeferredValue } from "react";
 import MovieCard from "./MovieCard"
 import { getPopularMovies, searchMovies } from "../services/api";
-
+import { ErrorBoundary } from 'react-error-boundary';
 
 function Home() {
     const [movies, setMovies] = useState([]);
@@ -69,6 +69,15 @@ function Home() {
         return <div class="loader"></div>;
     }
 
+    const ErrorFallback = ({ error, resetErrorBoundary }) => {
+  return (
+    <div>
+      <pre>Something went wrong! : {error?.message}</pre>
+      <button onClick={resetErrorBoundary}>Try again</button>
+    </div>
+  );
+};
+
     return (
         <div className="home">
             <form onSubmit={onMovieSearch} name="search-form">
@@ -81,9 +90,11 @@ function Home() {
             <div className="movie-grid">
                 {
                     movies.length > 0 && (
-                        <Suspense fallback={<Spinner />}>
-                            <LazyMovies movies={movies} />
-                        </Suspense>
+                        <ErrorBoundary FallbackComponent={ErrorFallback}>
+                            <Suspense fallback={<Spinner />}>
+                                <LazyMovies movies={movies} />
+                            </Suspense>
+                        </ErrorBoundary>
                     )
                 }
             </div>
