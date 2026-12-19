@@ -1,7 +1,10 @@
 import { useState, useEffect, Suspense, lazy, useTransition, useDeferredValue } from "react";
 import MovieCard from "./MovieCard"
-import { getPopularMovies, searchMovies } from "../services/api";
+import { getPopularMovies, randomMovies, searchMovies } from "../services/api";
 import { ErrorBoundary } from 'react-error-boundary';
+import { createAsyncThunk } from "@reduxjs/toolkit";
+import { useDispatch } from "react-redux";
+
 
 function Home() {
     const [movies, setMovies] = useState([]);
@@ -11,6 +14,11 @@ function Home() {
     const LazyMovies = lazy(() => import("./Movies"));
     const [isPending, startTransition] = useTransition();
     const deferredQuery = useDeferredValue(searchQuery);
+
+    const dispatch = useDispatch();
+
+    const delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
 
     useEffect(() => {
         const loadMovies = async () => {
@@ -65,18 +73,30 @@ function Home() {
         apiSearch(searchQuery)
     }
 
+    const onRandomMovie = async () => {
+        setLoading(true);
+        try {
+            dispatch(randomMovies()).then((response) => setMovies(response.payload));
+            setError(null);
+        } catch (error) {
+            setError(error)
+        } finally {
+            setLoading(false)
+        }
+    }
+
     function Spinner() {
-        return <div class="loader"></div>;
+        return <div className="loader"></div>;
     }
 
     const ErrorFallback = ({ error, resetErrorBoundary }) => {
-  return (
-    <div>
-      <pre>Something went wrong! : {error?.message}</pre>
-      <button onClick={resetErrorBoundary}>Try again</button>
-    </div>
-  );
-};
+        return (
+            <div>
+                <pre>Something went wrong! : {error?.message}</pre>
+                <button onClick={resetErrorBoundary}>Try again</button>
+            </div>
+        );
+    };
 
     return (
         <div className="home">
@@ -84,6 +104,7 @@ function Home() {
                 <input type="search" placeholder="Search for movies..." className="search-text"
                     value={searchQuery} onChange={(e) => setSearchQuery(e.target.value)} />
                 <button type="submit" className="search-button">Search</button>
+                <button disabled={loading} type="button" className="search-button" onClick={onRandomMovie}>Random Movies</button>
             </form>
 
             {error && <div className="error">{error}</div>}
